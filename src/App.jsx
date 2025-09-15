@@ -5,42 +5,76 @@ import Task from './task'
 function App() {
   let taskText = "Задача";
 
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(["Покушать", "Покакать", "Поспать"]);
   const inputRef = useRef(null);
 
   const addItem = (event) => {
 
-    event.preventDefault();
     if (!inputRef.current.value.trim()) return;
 
-    const newTask = {
-      id: Date.now(),
-      text: inputRef.current.value,
-    };
-    setTasks(t => [...t, newTask]);
+    setTasks([...tasks, inputRef.current.value]);
     inputRef.current.value = null;
 
   };
 
-  const deleteTask = (id) => {
-    setTasks(t => t.filter(task => task.id !== id))
+  const deleteTask = (index) => {
+    setTasks(tasks.filter((_, i) => index !== i));
   }
 
+  const moveTaskUp = (index) => {
+    if(index > 0){
+      const switchedTasks = [...tasks];
+      [switchedTasks[index], switchedTasks[index - 1]] = [switchedTasks[index - 1], switchedTasks[index]];
+      setTasks(switchedTasks);
+    }
+  }
+
+  const moveTaskDown = (index) => {
+    if(index < tasks.length - 1){
+      const switchedTasks = [...tasks];
+      [switchedTasks[index], switchedTasks[index + 1]] = [switchedTasks[index + 1], switchedTasks[index]];
+      setTasks(switchedTasks);
+    }
+  }
 
   return (
-    <div>
-      <form onSubmit={addItem}>
-        <input type="text" placeholder="Введите текст" ref = {inputRef}/><br/>
-        <button type="submit">Добавить задачу</button>
-      </form>
+    <div className="to-do-list">
+
+      <h1>Список задач</h1>
+
       <div>
-        {tasks.map((task) => (
-          <Task
-          key={task.id}
-          id={task.id}
-          text={task.text}
-          deleteTaskFunc={deleteTask}/>))}
+        <input
+          type="text"
+          placeholder="Введите текст"
+          ref = {inputRef}/>
+        <button
+          className="add-button"
+          onClick={addItem}>
+          Добавить задачу
+        </button>
       </div>
+
+      <ol>
+        {tasks.map((task, index) =>
+          <li key={index}>
+            <span className="text">{task}</span>
+            <button
+              className='delete-button'
+              onClick={() => deleteTask(index)}>
+              Удалить
+            </button>
+            <button
+              className='move-button'
+              onClick={() => moveTaskUp(index)}>
+              ⬆️
+            </button>
+            <button
+              className='move-button'
+              onClick={() => moveTaskDown(index)}>
+              ⬇️
+            </button>
+          </li>)}
+      </ol>
 
 
     </div>
