@@ -1,19 +1,17 @@
 import { useState, useRef } from 'react'
-import Task from './task'
-
 
 function App() {
   let taskText = "Задача";
 
-  const [tasks, setTasks] = useState(["Покушать", "Покакать", "Поспать"]);
-  const inputRef = useRef(null);
+  const [tasks, setTasks] = useState(["Покушать", "Покодить", "Пойти спать"]);
+  const [inputValue, setInputValue] = useState("");
 
-  const addItem = (event) => {
+  const addItem = () => {
 
-    if (!inputRef.current.value.trim()) return;
+    if (!inputValue.trim()) return;
 
-    setTasks([...tasks, inputRef.current.value]);
-    inputRef.current.value = null;
+    setTasks([...tasks, inputValue]);
+    setInputValue("");
 
   };
 
@@ -46,7 +44,9 @@ function App() {
         <input
           type="text"
           placeholder="Введите текст"
-          ref = {inputRef}/>
+          value = {inputValue}
+          onKeyDown = {event => event.key === "Enter" && addItem()}
+          onChange = {event => setInputValue(event.target.value)}/>
         <button
           className="add-button"
           onClick={addItem}>
