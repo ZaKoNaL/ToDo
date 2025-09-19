@@ -24,19 +24,22 @@ h1{
   padding: 15px 20px 20px;
 }
 .add-button:hover{
-  background-color: hsl(130, 20%, 45%);
+  background-color: hsl(130, 20%, 50%) !important;
+  color: white !important;
 }
 .delete-button{
   background-color: hsl(10, 50%, 50%);
 }
 .delete-button:hover{
-  background-color: hsl(10, 50%, 55%);
+  background-color: hsl(10, 50%, 60%) !important;
+  color: white !important;
 }
 .move-button{
   background-color: hsl(210, 10%, 60%, 0.7);
 }
 .move-button:hover{
-  background-color: hsl(210, 10%, 65%, 0.7);
+  background-color: hsl(210, 10%, 70%, 0.7) !important;
+  color: white !important;
 }
 .ant-input[type="text"]{
   font-size: 1.6rem;
