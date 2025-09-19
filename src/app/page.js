@@ -1,11 +1,23 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Input, Button } from "antd";
 import { DeleteFilled, ArrowUpOutlined, ArrowDownOutlined } from "@ant-design/icons";
 
 export default function Page() {
-  const [tasks, setTasks] = useState(["Покушать", "Покодить", "Пойти спать"]);
+  const [tasks, setTasks] = useState([]);
   const [inputValue, setInputValue] = useState("");
+
+  function parseTasks() {
+    const saved = JSON.parse(localStorage.getItem("tasks")) || ["Покушать", "Покодить", "Пойти спать"];
+    setTasks(saved);
+  }
+
+  function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks))    
+  }
+  
+  useEffect(parseTasks, [])
+  useEffect(saveTasks, [tasks])
 
   const addItem = () => {
     if (!inputValue.trim()) return;
