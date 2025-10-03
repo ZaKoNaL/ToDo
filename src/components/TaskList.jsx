@@ -7,9 +7,9 @@ export default function TaskList({tasks = [], deleteTask, moveTaskUp, moveTaskDo
         <>
             <ol>
                 {tasks.map((task, index) => (
-                <li key={index}>
-                    <span className="text">{task}</span>
-                    <Button className="delete-button" onClick={() => deleteTask(index)}>
+                <li key={task.id}>
+                    <span className="text">{task.text}</span>
+                    <Button className="delete-button" onClick={() => deleteTask(task.id)}>
                         <DeleteFilled />
                     </Button>
                     <Button className="move-button" onClick={() => moveTaskUp(index)}>
