@@ -1,13 +1,13 @@
 "use client";
 import { Input, Button } from "antd";
 
-export default function InputArea ({inputValue,
-                                    addItem,
-                                    setInputValue, 
-                                    buttonText = "buttonText", 
-                                    placeholder="Введите текст",
-                                    className = "input-area"
-                                }) {
+export default function InputArea ({
+    inputValue,
+    addItem,
+    setInputValue, 
+    buttonText = "buttonText", 
+    placeholder="Введите текст",
+    className = "input-area" }) {
     return(
         <>
             <div className={className}>

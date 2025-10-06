@@ -1,34 +1,39 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import Card from "@/components/Card";
-import patternTaskListsData from "@/app/patternTaskListsData.json";
 import InputArea from "@/components/InputArea";
+import patternTaskListsData from "@/app/patternTaskListsData.json";
+import { addCard, deleteCard, setData } from "@/store/reducers/cards";
 
 export default function Page() {
-  
-  const [data, setData] = useState( [{id: "pattern",
-                                      title: "Загрузка данных...",
-                                      tasks: []}]);
+
+  const data = useSelector(state => state.cards);
+  const dispatch = useDispatch();
 
   function parseData() {
     const saved = JSON.parse(localStorage.getItem("data")) || patternTaskListsData;
-    setData(saved);
-  }
-  
+    dispatch(setData(saved));   
+  };  
   function saveData() {
     localStorage.setItem("data", JSON.stringify(data))    
-  }
+  };
 
   useEffect(parseData, []);
   useEffect(saveData, [data]);
+
   
   const [inputCardNameValue, setInputCardNameValue] = useState("");
   
-  function addCard(){
-    const uniqueId = Date.now().toString();
-    const newCard = { id: uniqueId, title: inputCardNameValue, tasks: [] }
-    setData(prevData => [...prevData, newCard])
-    setInputCardNameValue("")
+  function HandleAddCard(){
+    if (!inputCardNameValue.trim()) return;
+    const newCard = {
+      id: Date.now().toString(),
+      title: inputCardNameValue,
+      tasks: []
+    };
+    dispatch(addCard(newCard));
+    setInputCardNameValue("");
   }
 
 
@@ -38,7 +43,7 @@ export default function Page() {
         className="input-card-area"
         inputValue={inputCardNameValue}
         setInputValue={setInputCardNameValue}
-        addItem={addCard}
+        addItem={HandleAddCard}
         buttonText="Добавить список"
         placeholder="Название списка"
         />
@@ -48,7 +53,11 @@ export default function Page() {
           <div
             key={card.id}
             className="card-container">
-          <Card
+            <Card 
+              card={card}
+              deleteCardFunc={() => dispatch(deleteCard(card.id))}
+            />
+          {/* <Card
             title={card.title}
             tasksList={card.tasks}
             setTasksList={(newTasks) => {
@@ -59,7 +68,7 @@ export default function Page() {
             deleteCardFunction={() => {
               setData(prevData => prevData.filter((_, prevIndex) => 
                 prevIndex !== index))
-            }}/>
+            }}/> */}
           </div>
         ))
       }

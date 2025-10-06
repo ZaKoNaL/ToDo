@@ -1,64 +1,60 @@
 "use client"
+import { useDispatch } from "react-redux";
 import { useState } from "react";
 import InputArea from "@/components/InputArea";
 import TaskList from "@/components/TaskList";
 import { Button } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
+import { addTask, deleteTask, moveTask } from "@/store/reducers/cards";
 
-export default function ToDoListCard({ title = "Undefined title",
-                                      tasksList,
-                                      setTasksList,
-                                      deleteCardFunction }) {
+export default function Card({ card, deleteCardFunc }) {
 
+  const dispatch = useDispatch();
   const [inputValue, setInputValue] = useState("");
 
-  const addItem = () => {
+  const HandleAddTask = () => {
     if (!inputValue.trim()) return;
     const newTask = {
       id: crypto.randomUUID(),
       text: inputValue
-    }
-    setTasksList([...tasksList, newTask]);
+    };
+    dispatch(addTask({ cardId: card.id, task: newTask }));
     setInputValue("");
   };
 
-  const deleteTask = (id) => {
-    setTasksList(tasksList.filter((task) => task.id !== id));
+  const deleteTaskByID = (taskId) => {
+    dispatch(deleteTask({cardId: card.id, taskId }))
   };
 
   const moveTaskUp = (index) => {
     if (index > 0) {
-      const switchedTasks = [...tasksList];
-      [switchedTasks[index], switchedTasks[index - 1]] = [switchedTasks[index - 1], switchedTasks[index]];
-      setTasksList(switchedTasks);
+      dispatch(moveTask({ cardId: card.id, fromIndex: index, toIndex: index - 1 }));
     }
   };
 
   const moveTaskDown = (index) => {
-    if (index < tasksList.length - 1) {
-      const switchedTasks = [...tasksList];
-      [switchedTasks[index], switchedTasks[index + 1]] = [switchedTasks[index + 1], switchedTasks[index]];
-      setTasksList(switchedTasks);
+    if (index < card.tasks.length - 1) {
+      dispatch(moveTask({ cardId: card.id, fromIndex: index, toIndex: index + 1 }));
     }
   };
 
     return(<>
         <div className="to-do-list">
-            <h1>{title}</h1>
+            <h1>{card.title}</h1>
             <Button
               className="delete-card-btn"
               icon={<CloseOutlined />}
-              onClick={deleteCardFunction}/>
+              onClick={deleteCardFunc}/>
             <InputArea
               inputValue={inputValue}
-              addItem={addItem}
+              addItem={HandleAddTask}
               setInputValue={setInputValue}
               buttonText="Добавить задачу"
             />
             
             <TaskList
-              tasks={tasksList}
-              deleteTask={deleteTask}
+              tasks={card.tasks}
+              deleteTask={deleteTaskByID}
               moveTaskUp={moveTaskUp}
               moveTaskDown={moveTaskDown}/>
         </div>

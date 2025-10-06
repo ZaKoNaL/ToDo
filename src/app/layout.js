@@ -1,9 +1,14 @@
+"use client";
 import "./globals.css";
+import { Provider } from "react-redux";
+import { store } from "@/store";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ru">
-      <body>{children}</body>
-    </html>
+    <Provider store={store}>
+      <html lang="ru">
+        <body>{children}</body>
+      </html>
+    </Provider>
   );
 }
