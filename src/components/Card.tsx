@@ -6,7 +6,7 @@ import TaskList from "@/components/TaskList";
 import { Button } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { addTask, deleteTask, moveTask } from "@/store/reducers/cards";
-import type { TTask, TCard } from "@/types/types";
+import type { TCard } from "@/types/types";
 
 interface Props {
   card: TCard;
