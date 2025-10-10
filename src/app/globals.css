@@ -1,0 +1,118 @@
+body{
+  background-color: hsl(50, 50%, 95%);
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.input-card-area{
+  margin-top: 20px;
+  max-width: 500px;
+}
+
+.board{
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;  
+  gap: 10px;
+  padding-top: 20px;
+  align-items: flex-start;
+   width: 100vw;
+}
+
+.to-do-list {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: hsl(30, 30%, 25%);
+  border-radius: 20px;
+  padding: 10px 15px;
+  max-width: 400px;
+  min-width: 200px;
+  position: relative;
+}
+
+h1{
+  font-size: 1.8rem;
+  color: hsl(0, 0%, 100%);
+  margin: 10px 40px;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.ant-btn{
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.delete-card-btn{
+  background-color: transparent;
+  border-radius: 50%;
+  position: absolute;
+  top: 20;
+  right: 20;
+}
+.delete-card-btn:hover{
+  color: white !important;
+  background-color: hsla(0, 0%, 100%, 0.2) !important;
+  border: 2px solid hsla(0, 0%, 100%, 0.5) !important;
+}
+.add-button{
+  background-color: hsl(130, 50%, 30%);
+  padding: 15px 15px 20px;
+}
+.add-button:hover{
+  background-color: hsl(130, 50%, 35%) !important;
+  color: white !important;
+}
+.delete-button{
+  background-color: hsl(10, 50%, 50%);
+}
+.delete-button:hover{
+  background-color: hsl(10, 50%, 60%) !important;
+  color: white !important;
+}
+.move-button{
+  background-color: hsl(210, 10%, 60%, 0.7);
+}
+.move-button:hover{
+  background-color: hsl(210, 10%, 70%, 0.7) !important;
+  color: white !important;
+}
+.ant-input[type="text"]{
+  font-size: 1.3rem;
+  padding: 0px 5px;
+  border: 2px solid hsl(0, 0%, 80%, 70%);
+  border-radius: 5px;
+  color: hsla(0, 0%, 20%);
+  margin-bottom: 10px;
+}
+ol{
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+li{
+  font-size: 1.15rem;
+  font-weight: bold;
+  padding: 5px;
+  color: hsl(0, 0%, 20%);
+  background-color: hsl(40, 30%, 80%);
+  margin-bottom: 5px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+.text{
+  flex: 1;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.delete-button, .move-button{
+  padding: 7px;
+  font-size: 1.1rem;
+  margin-left: 5px;
+}
