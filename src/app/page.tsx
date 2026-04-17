@@ -7,19 +7,27 @@ import patternTaskListsData from "@/app/patternTaskListsData.json";
 import { addCard, deleteCard, setData } from "@/store/reducers/cards";
 import type { TCard } from "@/types/types";
 import type { RootState } from "@/store/store";
+import styles from "./page.module.css";
 
 export default function Page() {
+  const STORAGE_KEY = "data";
 
   const data = useSelector((state: RootState) => state.cards);
   const dispatch = useDispatch();
 
   function parseData() {
-    const saved = JSON.parse(localStorage.getItem("data") || "null") || patternTaskListsData;
-    dispatch(setData(saved as TCard[]));   
-  };  
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as TCard[]) : patternTaskListsData;
+      dispatch(setData(parsed));
+    } catch {
+      dispatch(setData(patternTaskListsData));
+    }
+  }
+
   function saveData() {
-    localStorage.setItem("data", JSON.stringify(data))    
-  };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
 
   useEffect(parseData, []);
   useEffect(saveData, [data]);
@@ -27,7 +35,7 @@ export default function Page() {
   
   const [inputCardNameValue, setInputCardNameValue] = useState("");
   
-  function HandleAddCard(){
+  function handleAddCard() {
     if (!inputCardNameValue.trim()) return;
     const newCard = {
       id: Date.now().toString(),
@@ -42,16 +50,16 @@ export default function Page() {
   return (
     <>
       <InputArea
-        className="input-card-area"
+        className={styles.inputCardArea}
         inputValue={inputCardNameValue}
         setInputValue={setInputCardNameValue}
-        addItem={HandleAddCard}
+        addItem={handleAddCard}
         buttonText="Добавить список"
         placeholder="Название списка"
         />
-      <div className="board">
+      <div className={styles.board}>
       {
-        data.map((card, index) => (
+        data.map((card) => (
           <div
             key={card.id}
             className="card-container">

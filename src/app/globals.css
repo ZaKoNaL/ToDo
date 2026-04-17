@@ -1,30 +1,44 @@
+:root{
+  --font-family-base: Arial, sans-serif;
+  --layout-header-height: 64px;
+  --color-bg-page: hsl(50, 50%, 95%);
+  --color-surface-dark: hsl(30, 30%, 25%);
+  --color-text-on-dark: hsl(0, 0%, 100%);
+  --color-text-main: hsla(0, 0%, 20%);
+  --color-text-muted: hsl(30, 25%, 30%);
+  --color-overlay-light: hsla(0, 0%, 100%, 0.15);
+  --color-overlay-strong: hsla(0, 0%, 100%, 0.2);
+  --color-overlay-border: hsla(0, 0%, 100%, 0.5);
+  --color-accent-success: hsl(130, 50%, 30%);
+  --color-accent-success-hover: hsl(130, 50%, 35%);
+  --color-accent-danger: hsl(10, 50%, 50%);
+  --color-accent-danger-hover: hsl(10, 50%, 60%);
+  --color-accent-neutral: hsl(210, 10%, 60%, 0.7);
+  --color-accent-neutral-hover: hsl(210, 10%, 70%, 0.7);
+  --color-task-bg: hsl(40, 30%, 80%);
+  --color-input-border: hsl(0, 0%, 80%, 70%);
+  --color-success-text: hsl(130, 60%, 30%);
+  --color-error-text: hsl(0, 70%, 42%);
+}
+
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
+
 body{
-  background-color: hsl(50, 50%, 95%);
+  background-color: var(--color-bg-page);
   display: flex;
   text-align: center;
   flex-direction: column;
-  align-items: center;
-}
-
-.input-card-area{
-  margin-top: 20px;
-  max-width: 500px;
-}
-
-.board{
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;  
-  gap: 10px;
-  padding-top: 20px;
-  align-items: flex-start;
-   width: 100vw;
+  margin: 0;
+  font-family: var(--font-family-base);
 }
 
 .to-do-list {
-  font-family: Arial, sans-serif;
   text-align: center;
-  background-color: hsl(30, 30%, 25%);
+  background-color: var(--color-surface-dark);
   border-radius: 20px;
   padding: 10px 15px;
   max-width: 400px;
@@ -34,7 +48,7 @@ body{
 
 h1{
   font-size: 1.8rem;
-  color: hsl(0, 0%, 100%);
+  color: var(--color-text-on-dark);
   margin: 10px 40px;
   overflow-wrap: break-word;
   overflow-wrap: anywhere;
@@ -56,38 +70,38 @@ h1{
   right: 20;
 }
 .delete-card-btn:hover{
-  color: white !important;
-  background-color: hsla(0, 0%, 100%, 0.2) !important;
-  border: 2px solid hsla(0, 0%, 100%, 0.5) !important;
+  color: var(--color-text-on-dark) !important;
+  background-color: var(--color-overlay-strong) !important;
+  border: 2px solid var(--color-overlay-border) !important;
 }
 .add-button{
-  background-color: hsl(130, 50%, 30%);
+  background-color: var(--color-accent-success);
   padding: 15px 15px 20px;
 }
 .add-button:hover{
-  background-color: hsl(130, 50%, 35%) !important;
-  color: white !important;
+  background-color: var(--color-accent-success-hover) !important;
+  color: var(--color-text-on-dark) !important;
 }
 .delete-button{
-  background-color: hsl(10, 50%, 50%);
+  background-color: var(--color-accent-danger);
 }
 .delete-button:hover{
-  background-color: hsl(10, 50%, 60%) !important;
-  color: white !important;
+  background-color: var(--color-accent-danger-hover) !important;
+  color: var(--color-text-on-dark) !important;
 }
 .move-button{
-  background-color: hsl(210, 10%, 60%, 0.7);
+  background-color: var(--color-accent-neutral);
 }
 .move-button:hover{
-  background-color: hsl(210, 10%, 70%, 0.7) !important;
-  color: white !important;
+  background-color: var(--color-accent-neutral-hover) !important;
+  color: var(--color-text-on-dark) !important;
 }
 .ant-input[type="text"]{
   font-size: 1.3rem;
   padding: 0px 5px;
-  border: 2px solid hsl(0, 0%, 80%, 70%);
+  border: 2px solid var(--color-input-border);
   border-radius: 5px;
-  color: hsla(0, 0%, 20%);
+  color: var(--color-text-main);
   margin-bottom: 10px;
 }
 ol{
@@ -99,8 +113,8 @@ li{
   font-size: 1.15rem;
   font-weight: bold;
   padding: 5px;
-  color: hsl(0, 0%, 20%);
-  background-color: hsl(40, 30%, 80%);
+  color: var(--color-text-main);
+  background-color: var(--color-task-bg);
   margin-bottom: 5px;
   border-radius: 5px;
   display: flex;
