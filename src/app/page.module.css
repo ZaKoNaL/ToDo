@@ -12,3 +12,7 @@
   align-items: flex-start;
   width: 100vw;
 }
+
+.loading {
+  color: var(--color-surface-dark);
+}

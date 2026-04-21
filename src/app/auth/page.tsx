@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import styles from "./auth.module.css";
@@ -15,6 +15,11 @@ export default function AuthPage() {
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    setMessage("");
+    setIsError(false);
+  }, [mode]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,7 +100,7 @@ export default function AuthPage() {
             className={styles.input}
           />
           <button type="submit" className={styles.submitButton} disabled={isLoading}>
-            {isLoading ? "Подожди..." : mode === "sign-up" ? "Создать аккаунт" : "Войти"}
+            {isLoading ? "Подождите..." : mode === "sign-up" ? "Создать аккаунт" : "Войти"}
           </button>
         </form>
 

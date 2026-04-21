@@ -3,49 +3,96 @@ import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Card from "@/components/Card";
 import InputArea from "@/components/InputArea";
-import patternTaskListsData from "@/app/patternTaskListsData.json";
 import { addCard, deleteCard, setData } from "@/store/reducers/cards";
 import type { TCard } from "@/types/types";
 import type { RootState } from "@/store/store";
 import styles from "./page.module.css";
+import { supabase } from "@/lib/supabaseClient";
+import { useAuth } from "@/context/AuthProvider";
 
 export default function Page() {
-  const STORAGE_KEY = "data";
-
+  const { user, loading: authLoading } = useAuth();
   const data = useSelector((state: RootState) => state.cards);
   const dispatch = useDispatch();
+  
+  const [inputCardNameValue, setInputCardNameValue] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function parseData() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? (JSON.parse(raw) as TCard[]) : patternTaskListsData;
-      dispatch(setData(parsed));
-    } catch {
-      dispatch(setData(patternTaskListsData));
+  async function fetchData(currentUser: any) {
+    setLoading(true);
+
+    const { data: cards, error } = await supabase
+      .from("cards")
+      .select("id, title, created_at")
+      .eq("user_id", user.id)
+
+      if (error) {
+        console.error(error);
+        setLoading(false);
+        return;
+      }
+
+    const {data: tasks, error: tasksError} = await supabase
+      .from("tasks")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("position", { ascending: true })
+      
+    if (tasksError) {
+      console.error(tasksError);
+      setLoading(false);
+      return;
+    }
+    const formatted: TCard[] = (cards || []).map((card) => ({
+      id: card.id,
+      title: card.title,
+      tasks: tasks
+        ?.filter((t) => t.card_id === card.id)
+        .map((t) => ({
+          id: t.id,
+          text: t.text,
+        })) || [],
+    }))
+
+    dispatch(setData(formatted));
+    setLoading(false);
+  } 
+  
+  useEffect(() => {
+    if (!user) return;
+    fetchData(user)
+  }, [user])
+  
+  async function handleAddCard() {
+    if (!inputCardNameValue.trim() || !user) return;
+    
+    const newCard = {
+      id: crypto.randomUUID(),
+      user_id: user.id,
+      title: inputCardNameValue
+    };
+
+    dispatch(addCard({...newCard, tasks: []}));
+    setInputCardNameValue("");
+    
+    const { error } = await supabase.from("cards").insert(newCard);
+    
+    if (error) {
+      console.error(error);
+      dispatch(deleteCard(newCard.id))
     }
   }
 
-  function saveData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  async function handleDeleteCard(cardId: string) {
+    if (!user) return;
+
+    dispatch(deleteCard(cardId));
+
+    await supabase.from("tasks").delete().eq("card_id", cardId).eq("user_id", user.id);
+    await supabase.from("cards").delete().eq("id", cardId).eq("user_id", user.id);
   }
 
-  useEffect(parseData, []);
-  useEffect(saveData, [data]);
-
-  
-  const [inputCardNameValue, setInputCardNameValue] = useState("");
-  
-  function handleAddCard() {
-    if (!inputCardNameValue.trim()) return;
-    const newCard = {
-      id: Date.now().toString(),
-      title: inputCardNameValue,
-      tasks: []
-    };
-    dispatch(addCard(newCard));
-    setInputCardNameValue("");
-  }
-
+  if (loading || authLoading) return <p className={styles.loading}>Загрузка...</p>;
 
   return (
     <>
@@ -60,12 +107,10 @@ export default function Page() {
       <div className={styles.board}>
       {
         data.map((card) => (
-          <div
-            key={card.id}
-            className="card-container">
+          <div key={card.id} className="card-container">
             <Card 
               card={card}
-              deleteCardFunc={() => dispatch(deleteCard(card.id))}
+              deleteCardFunc={() => handleDeleteCard(card.id)}
             />
           </div>
         ))

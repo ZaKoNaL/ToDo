@@ -1,13 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { TTask, TCard } from "@/types/types"
 
-const initialState: TCard[] = [
-	{
-		id: "pattern",
-		title: "Загрузка данных...",
-		tasks: []
-	}
-];
+const initialState: TCard[] = [];
 
 export const cardsSlice = createSlice({
 	name: "cards",
