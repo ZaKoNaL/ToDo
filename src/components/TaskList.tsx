@@ -2,7 +2,6 @@
 import { Button } from "antd";
 import { DeleteFilled, ArrowUpOutlined, ArrowDownOutlined } from "@ant-design/icons";
 import type { TTask } from "@/types/types";
-import { deleteTask } from "@/store/reducers/cards";
 
 interface Props {
     tasks: TTask[];

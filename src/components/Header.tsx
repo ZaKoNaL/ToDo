@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import styles from "@/app/layout.module.css";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthProvider";

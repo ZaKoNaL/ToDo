@@ -17,50 +17,49 @@ export default function Page() {
   
   const [inputCardNameValue, setInputCardNameValue] = useState("");
   const [loading, setLoading] = useState(false);
-
-  async function fetchData(currentUser: any) {
-    setLoading(true);
-
-    const { data: cards, error } = await supabase
-      .from("cards")
-      .select("id, title, created_at")
-      .eq("user_id", user.id)
-
-      if (error) {
-        console.error(error);
-        setLoading(false);
-        return;
-      }
-
-    const {data: tasks, error: tasksError} = await supabase
-      .from("tasks")
-      .select("*")
-      .eq("user_id", user.id)
-      .order("position", { ascending: true })
-      
-    if (tasksError) {
-      console.error(tasksError);
-      setLoading(false);
-      return;
-    }
-    const formatted: TCard[] = (cards || []).map((card) => ({
-      id: card.id,
-      title: card.title,
-      tasks: tasks
-        ?.filter((t) => t.card_id === card.id)
-        .map((t) => ({
-          id: t.id,
-          text: t.text,
-        })) || [],
-    }))
-
-    dispatch(setData(formatted));
-    setLoading(false);
-  } 
   
   useEffect(() => {
     if (!user) return;
-    fetchData(user)
+    async function fetchData() {
+      setLoading(true);
+
+      const { data: cards, error } = await supabase
+        .from("cards")
+        .select("id, title, created_at")
+        .eq("user_id", user?.id)
+
+        if (error) {
+          console.error(error);
+          setLoading(false);
+          return;
+        }
+
+      const {data: tasks, error: tasksError} = await supabase
+        .from("tasks")
+        .select("*")
+        .eq("user_id", user?.id)
+        .order("position", { ascending: true })
+        
+      if (tasksError) {
+        console.error(tasksError);
+        setLoading(false);
+        return;
+      }
+      const formatted: TCard[] = (cards || []).map((card) => ({
+        id: card.id,
+        title: card.title,
+        tasks: tasks
+          ?.filter((t) => t.card_id === card.id)
+          .map((t) => ({
+            id: t.id,
+            text: t.text,
+          })) || [],
+      }))
+
+      dispatch(setData(formatted));
+      setLoading(false);
+    }  
+    fetchData()
   }, [user])
   
   async function handleAddCard() {
